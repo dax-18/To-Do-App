@@ -1,7 +1,9 @@
 package com.dinod.todo.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -17,6 +19,46 @@ public class TaskController {
     //final field, so the service is initialized when the controller
     //is created and doesn't need to be accessed or modified through
     //getters and setters.
+
+    //Create a new task
+    @PostMapping
+    public ResponseEntity<?> createtask() {
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    //Retrieve all tasks
+    @GetMapping
+    public ResponseEntity<?> getAllTasks() {
+        return ResponseEntity.ok().build();
+    }
+
+    // Retrieve a task by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getTaskById(
+            @PathVariable Long id) {
+        return ResponseEntity.ok().build();
+    }
+
+    //Update an existing task
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateTask(
+            @PathVariable Long id) {
+        return ResponseEntity.ok().build();
+    }
+
+    //Delete a task
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTask(
+            @PathVariable Long id) {
+        return ResponseEntity.noContent().build();
+    }
+
+    //Filter tasks by status
+    @GetMapping("/status/{status}")
+    public ResponseEntity<?> getTaskByStatus(
+            @PathVariable String status) {
+        return ResponseEntity.ok().build();
+    }
 
 
 }
