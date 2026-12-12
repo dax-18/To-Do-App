@@ -1,6 +1,10 @@
 package com.dinod.todo.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "todos")
@@ -24,6 +28,10 @@ public class Task {
     private TaskStatus status = TaskStatus.PENDING;
 
     private LocalDate dueDate;
+
+    @CreationTimestamp
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
 
     // Default constructor required by JPA
     public Task() {
@@ -66,6 +74,10 @@ public class Task {
 
     public TaskStatus getStatus() {
         return status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public void setStatus(TaskStatus status) {
