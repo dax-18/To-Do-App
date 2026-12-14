@@ -19,5 +19,24 @@ public class TaskServiceImpl implements TaskService{
         this.taskRepository = taskRepository;
     }
 
+    // Create a new task
+    @Override
+    public TaskResponseDTO createTask(TaskRequestDTO request) {
+
+        Task task = new Task();
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+        task.setPriority(request.getPriority());
+        task.setDueDate(request.getDueDate());
+
+        task.setStatus(TaskStatus.PENDING);
+
+        Task savedTask = taskRepository.save(task);
+
+        return convertToResponseDTO(savedTask);
+
+    }
+
 
 }
