@@ -38,5 +38,15 @@ public class TaskServiceImpl implements TaskService{
 
     }
 
+    // Retrieve all tasks
+    @Override
+    public List<TaskResponseDTO> getAllTasks() {
+
+        return taskRepository.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .map(this::convertToResponseDTO)
+                .toList();
+    }
+
 
 }
