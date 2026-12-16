@@ -17,7 +17,7 @@ public interface TaskService {
     TaskResponseDTO getTaskById(Long id);
 
     // Update an existing task
-    TaskResponseDTO updateTask(Long id);
+    TaskResponseDTO updateTask(Long id, TaskRequestDTO request);
 
     //Delete a task
     void deleteTask(Long id);
