@@ -48,9 +48,12 @@ public class TaskController {
 
     // Retrieve a task by ID
     @GetMapping("/{id}")
-    public ResponseEntity<?> getTaskById(
+    public ResponseEntity<TaskResponseDTO> getTaskById(
             @PathVariable Long id) {
-        return ResponseEntity.ok().build();
+
+        TaskResponseDTO task = taskService.getTaskById(id);
+
+        return ResponseEntity.ok(task);
     }
 
     //Update an existing task
