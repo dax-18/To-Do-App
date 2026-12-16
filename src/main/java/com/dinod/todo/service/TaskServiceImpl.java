@@ -61,6 +61,27 @@ public class TaskServiceImpl implements TaskService{
         return convertToResponseDTO(task);
     }
 
+    // Update an existing task
+    @Override
+    public TaskResponseDTO updateTask(Long id, TaskRequestDTO request) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Task not found with ID: " + id
+                        ));
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+        task.setPriority(request.getPriority());
+        task.setDueDate(request.getDueDate());
+
+        Task updatedTask = taskRepository.save(task);
+
+        return convertToResponseDTO(updatedTask);
+    }
+
+
     // Convert Task entity into TaskResponseDTO
     private TaskResponseDTO convertToResponseDTO(Task task) {
 
