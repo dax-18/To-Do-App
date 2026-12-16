@@ -58,9 +58,13 @@ public class TaskController {
 
     //Update an existing task
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateTask(
-            @PathVariable Long id) {
-        return ResponseEntity.ok().build();
+    public ResponseEntity<TaskResponseDTO> updateTask(
+            @PathVariable Long id,
+            @Valid @RequestBody TaskRequestDTO request) {
+
+        TaskResponseDTO updatedTask = taskService.updateTask(id, request);
+
+        return ResponseEntity.ok(updatedTask);
     }
 
     //Delete a task
