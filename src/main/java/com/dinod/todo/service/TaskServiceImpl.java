@@ -81,6 +81,20 @@ public class TaskServiceImpl implements TaskService{
         return convertToResponseDTO(updatedTask);
     }
 
+    // Delete a task
+    @Override
+    public void deleteTask(Long id) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Task not found with ID: " + id
+                        ));
+
+        taskRepository.delete(task);
+    }
+
+
 
     // Convert Task entity into TaskResponseDTO
     private TaskResponseDTO convertToResponseDTO(Task task) {
