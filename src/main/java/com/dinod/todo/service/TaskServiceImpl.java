@@ -48,6 +48,19 @@ public class TaskServiceImpl implements TaskService{
                 .toList();
     }
 
+    // Retrieve a task by ID
+    @Override
+    public TaskResponseDTO getTaskById(Long id) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Task not found with ID: " + id
+                        ));
+
+        return convertToResponseDTO(task);
+    }
+
     // Convert Task entity into TaskResponseDTO
     private TaskResponseDTO convertToResponseDTO(Task task) {
 
