@@ -1,9 +1,15 @@
 package com.dinod.todo.controller;
 
+import com.dinod.todo.dto.TaskRequestDTO;
+import com.dinod.todo.dto.TaskResponseDTO;
+import com.dinod.todo.service.TaskService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -22,8 +28,11 @@ public class TaskController {
 
     //Create a new task
     @PostMapping
-    public ResponseEntity<?> createtask() {
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<TaskResponseDTO> createtask(
+            @Valid @RequestBody TaskRequestDTO request) {
+        TaskResponseDTO response = taskService.createTask(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     //Retrieve all tasks
