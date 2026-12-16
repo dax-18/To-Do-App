@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -37,8 +39,11 @@ public class TaskController {
 
     //Retrieve all tasks
     @GetMapping
-    public ResponseEntity<?> getAllTasks() {
-        return ResponseEntity.ok().build();
+    public ResponseEntity<List<TaskResponseDTO>> getAllTasks() {
+
+        List<TaskResponseDTO> tasks = taskService.getAllTasks();
+
+        return ResponseEntity.ok(tasks);
     }
 
     // Retrieve a task by ID
