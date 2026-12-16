@@ -94,7 +94,15 @@ public class TaskServiceImpl implements TaskService{
         taskRepository.delete(task);
     }
 
+    // Retrieve tasks by status
+    @Override
+    public List<TaskResponseDTO> getTasksByStatus(TaskStatus status) {
 
+        return taskRepository.findByStatus(status)
+                .stream()
+                .map(this::convertToResponseDTO)
+                .toList();
+    }
 
     // Convert Task entity into TaskResponseDTO
     private TaskResponseDTO convertToResponseDTO(Task task) {
