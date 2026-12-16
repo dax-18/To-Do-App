@@ -2,6 +2,7 @@ package com.dinod.todo.controller;
 
 import com.dinod.todo.dto.TaskRequestDTO;
 import com.dinod.todo.dto.TaskResponseDTO;
+import com.dinod.todo.entity.TaskStatus;
 import com.dinod.todo.service.TaskService;
 
 import jakarta.validation.Valid;
@@ -71,14 +72,18 @@ public class TaskController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(
             @PathVariable Long id) {
+
         return ResponseEntity.noContent().build();
     }
 
     //Filter tasks by status
     @GetMapping("/status/{status}")
-    public ResponseEntity<?> getTaskByStatus(
-            @PathVariable String status) {
-        return ResponseEntity.ok().build();
+    public ResponseEntity<List<TaskResponseDTO>> getTaskByStatus(
+            @PathVariable TaskStatus status) {
+
+        List<TaskResponseDTO> tasks = taskService.getTasksByStatus(status);
+
+        return ResponseEntity.ok(tasks);
     }
 
 
