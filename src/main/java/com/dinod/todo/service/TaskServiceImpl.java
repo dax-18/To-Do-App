@@ -48,5 +48,18 @@ public class TaskServiceImpl implements TaskService{
                 .toList();
     }
 
+    // Convert Task entity into TaskResponseDTO
+    private TaskResponseDTO convertToResponseDTO(Task task) {
+
+        return new TaskResponseDTO(
+                task.getId(),
+                task.getTitle(),
+                task.getDescription(),
+                task.getPriority(),
+                task.getStatus(),
+                task.getDueDate()
+        );
+    }
+
 
 }
