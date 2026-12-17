@@ -51,4 +51,17 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+
+    // Handle unexpected exceptions
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, String>> handleGeneralException(
+            Exception exception) {
+
+        Map<String, String> error = new HashMap<>();
+
+        error.put("error", "Internal Server Error");
+        error.put("message", "An unexpected error occurred.");
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
 }
